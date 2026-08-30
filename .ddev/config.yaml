@@ -1,4 +1,4 @@
-name: dm-app
+name: iamricher
 type: laravel
 docroot: public
 php_version: "8.4"

@@ -1,0 +1,41 @@
+models:
+  # Category:
+  #   name: string
+  #   slug: string unique
+  #   relationships:
+  #     hasMany: Subcategory
+
+  # Subcategory:
+  #   category_id: id foreign
+  #   name: string
+  #   slug: string
+  #   relationships:
+  #     belongsTo: Category
+  #     hasMany: Listing
+
+  # Listing:
+  #   subcategory_id: id foreign
+  #   name: string
+  #   url: string
+  #   owner_email: string
+  #   current_bid: decimal:10,2 default:0
+  #   total_melted: decimal:10,2 default:0
+  #   click_count: integer unsigned default:0
+  #   relationships:
+  #     belongsTo: Subcategory
+  #     hasMany: Transaction
+
+  # Transaction:
+  #   listing_id: id foreign
+  #   type: string
+  #   amount: decimal:10,2
+  #   payer_email: string
+  #   stripe_payment_id: string nullable
+  #   status: string
+  #   relationships:
+  #     belongsTo: Listing
+
+  Customer:
+    email: string unique
+    name: string nullable
+    url: string unique

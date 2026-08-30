@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Filament\Support\View\LucideLoadingIndicator;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -50,6 +51,9 @@ final class AppServiceProvider extends ServiceProvider
     {
         Table::configureUsing(function (Table $table): void {
             $table->striped()
+                ->modifyUngroupedRecordActionsUsing(
+                    fn(Action $action) => $action,
+                )
                 ->deferLoading(false)
                 ->defaultDateDisplayFormat(app_date_format())
                 ->defaultDateTimeDisplayFormat(app_date_time_format())

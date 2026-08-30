@@ -1,0 +1,120 @@
+panel:
+  admin:
+    resources:
+      Category:
+        title_attribute: name
+
+        schema:
+          details:
+            Section:
+              heading:
+              columns: 2
+              columnSpanFull:
+              schema:
+                name: TextInput required
+                slug: TextInput required unique
+
+        table:
+          columns:
+            name: TextColumn searchable
+            slug: TextColumn copyable
+            subcategories_count: TextColumn counts:subcategories label:Subcategories
+
+          recordActions:
+            - ViewAction
+            - EditAction
+            - DeleteAction
+
+      Subcategory:
+        title_attribute: name
+
+        schema:
+          details:
+            Section:
+              heading:
+              columns: 2
+              columnSpanFull:
+              schema:
+                category_id: Select required relationship:category,name
+                name: TextInput required
+                slug: TextInput required
+
+        table:
+          columns:
+            category.name: TextColumn searchable
+            name: TextColumn searchable
+            slug: TextColumn copyable
+            listings_count: TextColumn counts:listings label:Listings
+
+          recordActions:
+            - ViewAction
+            - EditAction
+            - DeleteAction
+
+      Listing:
+        title_attribute: name
+
+        schema:
+          details:
+            Section:
+              heading:
+              columns: 2
+              columnSpanFull:
+              schema:
+                subcategory_id: Select required relationship:subcategory,name searchable
+                name: TextInput required
+                url: TextInput required url
+                owner_email: TextInput required email
+          bids:
+            Section:
+              heading: Bid Standing
+              columns: 3
+              columnSpanFull:
+              schema:
+                current_bid: TextInput numeric required default:0 prefix:$
+                total_melted: TextInput numeric required default:0 prefix:$
+                click_count: TextInput numeric required default:0
+
+        table:
+          columns:
+            subcategory.name: TextColumn searchable sortable
+            name: TextColumn searchable
+            owner_email: TextColumn copyable
+            current_bid: TextColumn money:USD sortable
+            total_melted: TextColumn money:USD sortable
+            click_count: TextColumn sortable
+
+          recordActions:
+            - ViewAction
+            - EditAction
+            - DeleteAction
+
+      Transaction:
+        title_attribute: stripe_payment_id
+
+        schema:
+          details:
+            Section:
+              heading:
+              columns: 2
+              columnSpanFull:
+              schema:
+                listing_id: Select required relationship:listing,name searchable
+                type: Select required options:{Status::class}
+                amount: TextInput numeric required prefix:$
+                payer_email: TextInput required email
+                stripe_payment_id: TextInput
+                status: Select required options:{TransactionType::class}
+
+        table:
+          columns:
+            listing.name: TextColumn searchable sortable
+            type: TextColumn badge
+            amount: TextColumn money:USD sortable
+            payer_email: TextColumn copyable
+            status: TextColumn badge sortable
+            created_at: TextColumn dateTime sortable
+
+          recordActions:
+            - ViewAction
+            - DeleteAction
