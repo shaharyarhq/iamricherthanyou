@@ -1797,7 +1797,7 @@ $watch('dark', value => {
                             </button>
 
 
-                            <button type="button" wire:loading.disabled wire:click="submitListing"
+                            <button type="button" wire:loading.class="disabled" wire:click="submitListing"
                                 class="flex-1
                                rounded-full
                                bg-coral
